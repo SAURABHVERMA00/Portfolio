@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Design tokens — these become Tailwind utilities (bg-primary, text-grey-20, font-header, …) */
+@theme {
+  --color-primary: #5540af;
+  --color-primary-dark: #412f90;
+  --color-yellow: #f9e71c;
+  --color-secondary: #252426;
+  --color-lila: #e6e5ec;
+  --color-grey-10: #6c6b6d;
+  --color-grey-20: #7c7c7c;
+  --color-grey-40: #929293;
+  --color-grey-50: #f4f3f8;
+  --color-grey-70: #d8d8d8;
+  --font-header: "Raleway", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white font-body text-black antialiased;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-yellow;
+  }
+}
+
+/* Decorative backgrounds that are too long to read as inline utilities */
+@utility bg-hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgb(255 255 255 / 0.12) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    radial-gradient(60rem 30rem at 85% 0%, rgb(143 107 255 / 0.55), transparent 60%),
+    radial-gradient(40rem 26rem at 0% 100%, rgb(249 231 28 / 0.14), transparent 60%),
+    linear-gradient(120deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+}
+@utility bg-dots-band {
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.14) 0 2px, transparent 3px) 0 0 / 40px 40px,
+    linear-gradient(120deg, var(--color-primary), var(--color-primary-dark));
+}
+@utility bg-dots {
+  background: radial-gradient(circle, rgb(255 255 255 / 0.22) 0 2px, transparent 3px) 0 0 / 28px 28px;
+}
